@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190202-4BE2-WeaklyCosetLikeDivisiblePartitionLattices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $J$ be the set of join-irreducible elements of $L$ and let $J_x=\\{j\\in J:j\\le x\\}$ for $x\\in L$. Write $\\mu$ for the Möbius function of $L$. The probabilistic zeta function is\n$$P(L,s)=\\sum_{x\\in L\\setminus\\{\\hat 0\\}}\\mu(x,\\hat 1)\\left(\\frac{|J|}{|J_x|}\\right)^{-s},\\qquad s\\in\\mathbb C.$$\nHere a positive real base raised to a complex power uses the real logarithm of the base.\n\nIs $L$ weakly coset-like for every such pair $d,n$? That is, for each pair, do there exist an integer $N\\ge 1$ and complex coefficients $a_1,\\ldots,a_N$ such that\n$$P(L,s)=\\sum_{m=1}^N a_m m^{-s}\\qquad\\text{for every }s\\in\\mathbb C?$$",
+          "title": "Weak coset-likeness of divisible partition lattices",
+          "value": "The question asks whether the probabilistic zeta function of every divisible partition lattice has a finite ordinary Dirichlet series representation."
+        },
+        "zh": {
+          "statement": "令 $J$ 为 $L$ 的并不可约元集合。对 $x\\in L$，令 $J_x=\\{j\\in J:j\\le x\\}$。记 $\\mu$ 为 $L$ 的莫比乌斯函数。该格的概率泽塔函数为\n$$P(L,s)=\\sum_{x\\in L\\setminus\\{\\hat 0\\}}\\mu(x,\\hat 1)\\left(\\frac{|J|}{|J_x|}\\right)^{-s},\\qquad s\\in\\mathbb C.$$\n正实数底数的复数幂通过该底数的实对数定义。\n\n对每一对这样的 $d,n$，格 $L$ 都是弱类陪集格吗？也就是说，对每一对参数，是否存在整数 $N\\ge 1$ 以及复系数 $a_1,\\ldots,a_N$，使得\n$$P(L,s)=\\sum_{m=1}^N a_m m^{-s}\\qquad\\text{对每个 }s\\in\\mathbb C\\text{ 成立？}$$",
+          "title": "可整除分拆格的弱类陪集性",
+          "value": "本题询问每个可整除分拆格的概率泽塔函数是否都能表示成有限普通狄利克雷级数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Besfort Shala"
+        ],
+        "locator": "Section Seven, Question Seven dot Four, second sentence, on page sixteen. Section Five, subsection Two, defines the lattice. Equation Three dot One and Definition Five dot Two define its probabilistic zeta function and weak coset-likeness.",
+        "path": "README.md",
+        "prior_credit": "Besfort Shala posed the question and supplied the definitions of the divisible partition lattice and weak coset-likeness used here.",
+        "revision": "aa0937ba1a73e03b26d1562435bc222ff6f762e0",
+        "sha256": "57aef5383b3deb9d895baa82102bd98cb77eac54eaab4803f65a9221158841a6"
+      },
+      "state": "preparing",
+      "target_digest": "ff6113b55259e82ab5bab5fe4447c2d76ad9a165c7721e63e5275a8ccc0ae4cf"
+    }
+  }
 }
