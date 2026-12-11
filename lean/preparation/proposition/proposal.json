@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ and $n$ be positive integers. Let $L=\\Pi^d_{dn}$ consist of the partitions of $\\{1,\\ldots,dn\\}$ into blocks whose sizes are divisible by $d$.",
+      "id": "divisible-partitions",
+      "lean_fragment": "    ∀ d n : ℕ, 0 < d → 0 < n →\n      let points : Finset (Fin (d * n)) := Finset.univ\n      let blocks := points.powerset.erase ∅\n      let partitions := blocks.powerset.filter fun p =>\n        (∀ b ∈ p, d ∣ b.card) ∧\n          (∀ i : Fin (d * n), ∃! b : Finset (Fin (d * n)), b ∈ p ∧ i ∈ b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Order the partitions by refinement and adjoin an artificial bottom element $\\hat 0$. The one-block partition is the top element $\\hat 1$.",
+      "id": "refinement-and-bounds",
+      "lean_fragment": "      let refines := fun (p q : Finset (Finset (Fin (d * n)))) =>\n        ∀ b ∈ p, ∃ c ∈ q, b ⊆ c\n      let strictlyRefines := fun p q => refines p q ∧ p ≠ q\n      let realLowerCovers := fun q =>\n        partitions.filter fun p =>\n          strictlyRefines p q ∧\n            ¬ (∃ r ∈ partitions, strictlyRefines p r ∧ strictlyRefines r q)\n      let joinIrreducibles := partitions.filter fun p => (realLowerCovers p).card ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $J$ be the set of join-irreducible elements of $L$ and let $J_x=\\{j\\in J:j\\le x\\}$ for $x\\in L$.",
+      "id": "join-irreducibles-and-index",
+      "lean_fragment": "      let realLowerCovers := fun q =>\n        partitions.filter fun p =>\n          strictlyRefines p q ∧\n            ¬ (∃ r ∈ partitions, strictlyRefines p r ∧ strictlyRefines r q)\n      let joinIrreducibles := partitions.filter fun p => (realLowerCovers p).card ≤ 1\n      let index := fun p =>\n        (joinIrreducibles.card : ℂ) /\n          ((joinIrreducibles.filter fun j => refines j p).card : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mu$ for the Möbius function of $L$. The probabilistic zeta function is\n$$P(L,s)=\\sum_{x\\in L\\setminus\\{\\hat 0\\}}\\mu(x,\\hat 1)\\left(\\frac{|J|}{|J_x|}\\right)^{-s},\\qquad s\\in\\mathbb C.$$\nHere a positive real base raised to a complex power uses the real logarithm of the base.",
+      "id": "probabilistic-zeta-function",
+      "lean_fragment": "      let muToTop := fun p : Finset (Finset (Fin (d * n))) =>\n        (-1 : ℂ) ^ (p.card - 1) * (Nat.factorial (p.card - 1) : ℂ)\n      ∃ (N : ℕ) (coeff : ℕ → ℂ), 1 ≤ N ∧ ∀ s : ℂ,\n        partitions.sum (fun p => muToTop p * (index p) ^ (-s)) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $L$ weakly coset-like for every such pair $d,n$? That is, for each pair, do there exist an integer $N\\ge 1$ and complex coefficients $a_1,\\ldots,a_N$ such that\n$$P(L,s)=\\sum_{m=1}^N a_m m^{-s}\\qquad\\text{for every }s\\in\\mathbb C?$$",
+      "id": "weak-coset-likeness",
+      "lean_fragment": "      ∃ (N : ℕ) (coeff : ℕ → ℂ), 1 ≤ N ∧ ∀ s : ℂ,\n        partitions.sum (fun p => muToTop p * (index p) ^ (-s)) =\n          (Finset.Icc 1 N).sum (fun m => coeff m * (m : ℂ) ^ (-s))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aa0937ba1a73e03b26d1562435bc222ff6f762e0",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives a finite description of the divisible partitions and of the join-irreducible elements below each one. It asks for a finite series on positive integer bases with complex coefficients that give the stated function at every complex argument.",
+      "credit": "Besfort Shala posed this question in the second sentence of Question Seven dot Four and gave the lattice and zeta function conventions in the sixth arXiv version of The Probabilistic Zeta Function of a Finite Lattice.",
+      "motivation": "Shala asks whether the probabilistic zeta function keeps the form of a finite ordinary Dirichlet series on the family of divisible partition lattices. Möbius coefficients attached to the same ratio can cancel, so weak coset-likeness calls for checking the whole function.",
+      "statement": "Let $J$ be the set of join-irreducible elements of $L$ and let $J_x=\\{j\\in J:j\\le x\\}$ for $x\\in L$. Write $\\mu$ for the Möbius function of $L$. The probabilistic zeta function is\n$$P(L,s)=\\sum_{x\\in L\\setminus\\{\\hat 0\\}}\\mu(x,\\hat 1)\\left(\\frac{|J|}{|J_x|}\\right)^{-s},\\qquad s\\in\\mathbb C.$$\nHere a positive real base raised to a complex power uses the real logarithm of the base.\n\nIs $L$ weakly coset-like for every such pair $d,n$? That is, for each pair, do there exist an integer $N\\ge 1$ and complex coefficients $a_1,\\ldots,a_N$ such that\n$$P(L,s)=\\sum_{m=1}^N a_m m^{-s}\\qquad\\text{for every }s\\in\\mathbb C?$$",
+      "title": "Weak coset-likeness of divisible partition lattices"
+    },
+    "zh": {
+      "contribution": "命题用有限集合刻画可整除分拆及其下方的并不可约元，询问能否以正整数为底数，选取同一组有限复系数，在每个复数参数上表示该概率泽塔函数。",
+      "credit": "Besfort Shala 在《有限格的概率泽塔函数》预印本第六版的第七节第四问第二句提出本题，并在文中给出所用的格和概率泽塔函数的定义。",
+      "motivation": "沙拉询问可整除分拆格的概率泽塔函数是否仍具有有限普通狄利克雷级数的形式。相同底数的莫比乌斯系数可以抵消，因此弱类陪集性取决于整个函数。",
+      "statement": "令 $J$ 为 $L$ 的并不可约元集合。对 $x\\in L$，令 $J_x=\\{j\\in J:j\\le x\\}$。记 $\\mu$ 为 $L$ 的莫比乌斯函数。该格的概率泽塔函数为\n$$P(L,s)=\\sum_{x\\in L\\setminus\\{\\hat 0\\}}\\mu(x,\\hat 1)\\left(\\frac{|J|}{|J_x|}\\right)^{-s},\\qquad s\\in\\mathbb C.$$\n正实数底数的复数幂通过该底数的实对数定义。\n\n对每一对这样的 $d,n$，格 $L$ 都是弱类陪集格吗？也就是说，对每一对参数，是否存在整数 $N\\ge 1$ 以及复系数 $a_1,\\ldots,a_N$，使得\n$$P(L,s)=\\sum_{m=1}^N a_m m^{-s}\\qquad\\text{对每个 }s\\in\\mathbb C\\text{ 成立？}$$",
+      "title": "可整除分拆格的弱类陪集性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190202-4BE2-WeaklyCosetLikeDivisiblePartitionLattices",
+  "review_scope": {
+    "boundary_cases": "With size parameter one, the only genuine partition is the one-block top. With divisibility parameter one the stated bottom convention gives the usual partition lattice with an extra bottom, so the genuine discrete partition and genuine partitions covering it contribute join-irreducibles.",
+    "correspondence": {
+      "conclusion": "For every admissible parameter pair there exist a positive finite upper bound and complex coefficients giving the probabilistic zeta function at every complex argument on the positive integer bases through that bound.",
+      "correspondence": "Finite subsets of the nonempty blocks encode partitions via unique membership. Refinement filters count genuine lower covers and the join-irreducibles below each element. The upper Möbius value depends on the number of blocks and the two sums encode the stated equality.",
+      "definitions": "Section Five subsection Two gives the partitions, refinement and adjoined bottom. Section Two and Equation Three dot One give the join-irreducibles and the probabilistic zeta function. Definition Five dot Two specifies the finite ordinary Dirichlet series condition.",
+      "hypotheses": "Both parameters are positive integers, the ground set has size their product, and each nonempty block has size divisible by the divisibility parameter. The adjoined bottom is distinct from the one-block top.",
+      "reviewer": "site-review-1XU09XHnl3Turt8bngIr_tOPlHiYaqMXU_q_KSNm3BE",
+      "scope": "The target fixes the affirmative universal reading of the second sentence. The first sentence is an existence question about weak and strong coset-likeness in finite atomistic lattices. Proposition Five dot Eight and Theorem Five dot Nine treat strong coset-likeness.",
+      "source_statement": "The second sentence of Question Seven dot Four on page sixteen of Shala’s sixth arXiv version independently asks whether the divisible partition lattice is weakly coset-like."
+    },
+    "dependencies": "The upper interval of a genuine partition is identified with the ordinary partition lattice on its blocks because taking unions preserves divisibility. Proposition Four dot Five supplies its upper Möbius value. The target is expressed using Mathlib.",
+    "domains": "Parameters and the finite series bound are natural numbers constrained to be positive. The ground set is a finite type with product cardinality. The argument and coefficients are complex numbers, with positive real bases for the powers.",
+    "nonvacuity": "The one-block partition exists for every admissible parameter pair. Every genuine partition is above a minimal genuine partition, which covers the artificial bottom, so the count in every denominator is positive.",
+    "preparer": "site-publication-aa0937ba1a73e03b26d1562435bc222ff6f762e0",
+    "reviewer": "site-review-1XU09XHnl3Turt8bngIr_tOPlHiYaqMXU_q_KSNm3BE",
+    "source_sha256": "57aef5383b3deb9d895baa82102bd98cb77eac54eaab4803f65a9221158841a6",
+    "target_digest": "ff6113b55259e82ab5bab5fe4447c2d76ad9a165c7721e63e5275a8ccc0ae4cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Besfort Shala"
+    ],
+    "locator": "Section Seven, Question Seven dot Four, second sentence, on page sixteen. Section Five, subsection Two, defines the lattice. Equation Three dot One and Definition Five dot Two define its probabilistic zeta function and weak coset-likeness.",
+    "path": "README.md",
+    "prior_credit": "Besfort Shala posed the question and supplied the definitions of the divisible partition lattice and weak coset-likeness used here.",
+    "revision": "aa0937ba1a73e03b26d1562435bc222ff6f762e0",
+    "sha256": "57aef5383b3deb9d895baa82102bd98cb77eac54eaab4803f65a9221158841a6"
+  },
+  "source_digest": "57aef5383b3deb9d895baa82102bd98cb77eac54eaab4803f65a9221158841a6",
+  "sources": {
+    "README.md": {
+      "sha256": "57aef5383b3deb9d895baa82102bd98cb77eac54eaab4803f65a9221158841a6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ d n : ℕ, 0 < d → 0 < n →\n      let points : Finset (Fin (d * n)) := Finset.univ\n      let blocks := points.powerset.erase ∅\n      let partitions := blocks.powerset.filter fun p =>\n        (∀ b ∈ p, d ∣ b.card) ∧\n          (∀ i : Fin (d * n), ∃! b : Finset (Fin (d * n)), b ∈ p ∧ i ∈ b)\n      let refines := fun (p q : Finset (Finset (Fin (d * n)))) =>\n        ∀ b ∈ p, ∃ c ∈ q, b ⊆ c\n      let strictlyRefines := fun p q => refines p q ∧ p ≠ q\n      let realLowerCovers := fun q =>\n        partitions.filter fun p =>\n          strictlyRefines p q ∧\n            ¬ (∃ r ∈ partitions, strictlyRefines p r ∧ strictlyRefines r q)\n      let joinIrreducibles := partitions.filter fun p => (realLowerCovers p).card ≤ 1\n      let index := fun p =>\n        (joinIrreducibles.card : ℂ) /\n          ((joinIrreducibles.filter fun j => refines j p).card : ℂ)\n      let muToTop := fun p : Finset (Finset (Fin (d * n))) =>\n        (-1 : ℂ) ^ (p.card - 1) * (Nat.factorial (p.card - 1) : ℂ)\n      ∃ (N : ℕ) (coeff : ℕ → ℂ), 1 ≤ N ∧ ∀ s : ℂ,\n        partitions.sum (fun p => muToTop p * (index p) ^ (-s)) =\n          (Finset.Icc 1 N).sum (fun m => coeff m * (m : ℂ) ^ (-s))\n",
+    "state": "preparing",
+    "target_digest": "ff6113b55259e82ab5bab5fe4447c2d76ad9a165c7721e63e5275a8ccc0ae4cf"
+  },
+  "target_id": "proposition"
+}

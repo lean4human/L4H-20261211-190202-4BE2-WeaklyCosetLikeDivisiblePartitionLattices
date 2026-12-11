@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Divisibility by one allows every nonempty block. With size parameter one, the only possible cover of the ground set by admissible blocks is its single whole block.",
+      "clause": "divisible-partitions",
+      "conclusion": "Every accepted block collection is a genuine divisible partition, and every genuine divisible partition gives such a collection after relabeling.",
+      "definitions": "The first powerset with its empty subset removed supplies exactly the possible nonempty blocks. The next powerset supplies their finite collections.",
+      "dependencies": "Relabel the paper’s ground set by the finite type of the same cardinality. The proof obligations use finite powersets, cardinalities and unique membership.",
+      "hypotheses": "The filter checks divisibility for every listed block and unique membership for every point. Together these impose disjointness, coverage and the source block-size condition.",
+      "nonvacuity": "Positive parameters make the ground set nonempty, and its cardinality is a multiple of the divisibility parameter, giving the one-block partition.",
+      "quantifiers": "Lean quantifies universally over the two natural parameters and requires each to be positive before constructing the partitions.",
+      "scope_and_credit": "Section Five subsection Two of Shala’s paper gives this family. Adjunction of a bottom is encoded by later order and cover calculations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the size parameter is one, the one-block partition covers only the artificial bottom. For divisibility one, the genuine discrete partition covers that bottom.",
+      "clause": "refinement-and-bounds",
+      "conclusion": "A genuine strict predecessor is a lower cover exactly when no genuine intermediate exists. The extra bottom covers no element and is covered by each minimal genuine partition.",
+      "definitions": "A genuine partition refines another when each of its blocks is included in one of the other partition’s blocks. Distinctness makes refinement strict.",
+      "dependencies": "The artificial bottom lies below all genuine elements, so it cannot be an intermediate in a strict refinement between genuine partitions.",
+      "hypotheses": "On these genuine partitions, mutual refinement forces equality because the nonempty blocks cover the same set disjointly.",
+      "nonvacuity": "The one-block partition lies above every actual partition. Finiteness and a nonempty genuine part ensure that there is a minimal genuine partition above the added bottom.",
+      "quantifiers": "Block containment is required for every block of the finer partition. The strict-cover check ranges over all genuine possible intermediates.",
+      "scope_and_credit": "The direction of refinement and external bottom come from Shala’s Section Five subsection Two. The distinct top and bottom satisfy Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For divisibility one, the discrete partition has zero genuine lower covers and any genuine partition covering it has one. Both types are counted when present.",
+      "clause": "join-irreducibles-and-index",
+      "conclusion": "Having at most one genuine lower cover therefore selects exactly the join-irreducibles. The index divides their total count by the count below the current partition.",
+      "definitions": "In a finite lattice a non-bottom element is join-irreducible exactly when it has one lower cover. The numerator counts all such elements.",
+      "dependencies": "The finite-lattice cover criterion follows from the join definition in Section Two. Equation Three dot One uses the total count divided by the weakly lower count.",
+      "hypotheses": "A genuine partition with no genuine lower cover has the artificial bottom as its sole lower cover. With a genuine lower cover, the artificial bottom is below that predecessor.",
+      "nonvacuity": "A minimal genuine refinement exists below each genuine partition in the finite refinement order. That refinement is join-irreducible and contributes to every corresponding denominator.",
+      "quantifiers": "The cover count is computed for each genuine partition. The denominator counts all join-irreducibles that refine or equal the current partition.",
+      "scope_and_credit": "The general definition from Shala governs the divisibility-one boundary. The atom-count description for higher divisibility agrees with the cover test there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the one-block top the exponent in the alternating sign is zero, the factorial is one, and the join-irreducible ratio is one.",
+      "clause": "probabilistic-zeta-function",
+      "conclusion": "The contribution is the upper Möbius coefficient times the positive index to the negative complex argument, as in the probabilistic zeta sum.",
+      "definitions": "The upper interval of a genuine partition is the ordinary partition lattice on its blocks. Its Möbius coefficient is the factorial of one less than the block count with the corresponding alternating sign.",
+      "dependencies": "The upper interval identification and Shala’s Proposition Four dot Five justify the explicit Möbius formula. The added bottom lies outside every such interval.",
+      "hypotheses": "Each genuine partition has a positive block count, and merging blocks of divisible sizes preserves divisibility throughout its upper interval.",
+      "nonvacuity": "The join-irreducible counts make the index a positive real number viewed in the complex field. Its principal logarithm is the real logarithm used by the manuscript.",
+      "quantifiers": "For each complex argument the sum runs over all genuine partitions, which are precisely the non-bottom elements of the enlarged lattice.",
+      "scope_and_credit": "The complete left-hand sum follows Shala’s Equation Three dot One with the Möbius arguments in the order from the current element to the top.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper bound may equal one, and zero coefficients permit padding a finite series. The two-element lattice for size parameter one gives the constant series with coefficient one.",
+      "clause": "weak-coset-likeness",
+      "conclusion": "The target asserts the equality and thereby states the affirmative universal proposition. Its negation would answer that universal question in the negative.",
+      "definitions": "The ordinary series has positive integer bases and complex coefficients. The finite interval of natural numbers includes both one and the chosen upper bound.",
+      "dependencies": "Shala’s Definition Five dot Two and the ordinary Dirichlet series convention supply the representation condition. Taking the sum as a whole allows cancellation at equal bases.",
+      "hypotheses": "The bounds and coefficient types agree with the manuscript. Values of the coefficient function outside the finite interval have no role in the equality.",
+      "nonvacuity": "The positive parameter domain contains genuine lattices for every pair, and each chosen coefficient family must work uniformly over the entire complex plane.",
+      "quantifiers": "Both positive parameters precede the existential witnesses. One choice of the upper bound and coefficients for that pair must satisfy the equality for all complex arguments.",
+      "scope_and_credit": "This is the second sentence of Shala’s Question Seven dot Four. The archived TrureTuring result concerns the separate first sentence about finite atomistic lattices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ab1c8466cb9baa1c65804503303a6686dcad2d23172d4bdb5fc4efea2e95d5b",
+  "repository": "lean4human/L4H-20261211-190202-4BE2-WeaklyCosetLikeDivisiblePartitionLattices",
+  "reviewer_operation": "site-review-1XU09XHnl3Turt8bngIr_tOPlHiYaqMXU_q_KSNm3BE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source presents the full second sentence of Shala’s question as a yes-or-no proposition for the divisible partition family. The clauses cover the ground set and divisibility constraints, refinement and both bounds, join-irreducibles and the index, each factor of the probabilistic zeta sum, and the ordered quantifiers of the finite ordinary Dirichlet series equality. The first sentence has its own recorded target. The original question and definitions come from Shala’s sixth arXiv version.",
+  "source_digest": "57aef5383b3deb9d895baa82102bd98cb77eac54eaab4803f65a9221158841a6",
+  "target_id": "proposition"
+}
