@@ -24,6 +24,30 @@
           "value": "本题询问每个可整除分拆格的概率泽塔函数是否都能表示成有限普通狄利克雷级数。"
         }
       },
+      "review": {
+        "boundary_cases": "With size parameter one, the only genuine partition is the one-block top. With divisibility parameter one the stated bottom convention gives the usual partition lattice with an extra bottom, so the genuine discrete partition and genuine partitions covering it contribute join-irreducibles.",
+        "correspondence": {
+          "conclusion": "For every admissible parameter pair there exist a positive finite upper bound and complex coefficients giving the probabilistic zeta function at every complex argument on the positive integer bases through that bound.",
+          "correspondence": "Finite subsets of the nonempty blocks encode partitions via unique membership. Refinement filters count genuine lower covers and the join-irreducibles below each element. The upper Möbius value depends on the number of blocks and the two sums encode the stated equality.",
+          "definitions": "Section Five subsection Two gives the partitions, refinement and adjoined bottom. Section Two and Equation Three dot One give the join-irreducibles and the probabilistic zeta function. Definition Five dot Two specifies the finite ordinary Dirichlet series condition.",
+          "hypotheses": "Both parameters are positive integers, the ground set has size their product, and each nonempty block has size divisible by the divisibility parameter. The adjoined bottom is distinct from the one-block top.",
+          "reviewer": "site-review-1XU09XHnl3Turt8bngIr_tOPlHiYaqMXU_q_KSNm3BE",
+          "scope": "The target fixes the affirmative universal reading of the second sentence. The first sentence is an existence question about weak and strong coset-likeness in finite atomistic lattices. Proposition Five dot Eight and Theorem Five dot Nine treat strong coset-likeness.",
+          "source_statement": "The second sentence of Question Seven dot Four on page sixteen of Shala’s sixth arXiv version independently asks whether the divisible partition lattice is weakly coset-like."
+        },
+        "dependencies": "The upper interval of a genuine partition is identified with the ordinary partition lattice on its blocks because taking unions preserves divisibility. Proposition Four dot Five supplies its upper Möbius value. The target is expressed using Mathlib.",
+        "domains": "Parameters and the finite series bound are natural numbers constrained to be positive. The ground set is a finite type with product cardinality. The argument and coefficients are complex numbers, with positive real bases for the powers.",
+        "evidence": {
+          "audit_sha256": "b1a520b80fd35dcc031f7a7ed74095951b1ec72436cb886761322650fd586fbc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ab1c8466cb9baa1c65804503303a6686dcad2d23172d4bdb5fc4efea2e95d5b"
+        },
+        "nonvacuity": "The one-block partition exists for every admissible parameter pair. Every genuine partition is above a minimal genuine partition, which covers the artificial bottom, so the count in every denominator is positive.",
+        "preparer": "site-publication-aa0937ba1a73e03b26d1562435bc222ff6f762e0",
+        "reviewer": "site-review-1XU09XHnl3Turt8bngIr_tOPlHiYaqMXU_q_KSNm3BE",
+        "source_sha256": "57aef5383b3deb9d895baa82102bd98cb77eac54eaab4803f65a9221158841a6",
+        "target_digest": "ff6113b55259e82ab5bab5fe4447c2d76ad9a165c7721e63e5275a8ccc0ae4cf"
+      },
       "source": {
         "authors": [
           "Besfort Shala"
@@ -34,7 +58,7 @@
         "revision": "aa0937ba1a73e03b26d1562435bc222ff6f762e0",
         "sha256": "57aef5383b3deb9d895baa82102bd98cb77eac54eaab4803f65a9221158841a6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff6113b55259e82ab5bab5fe4447c2d76ad9a165c7721e63e5275a8ccc0ae4cf"
     }
   }
